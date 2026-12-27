@@ -11,7 +11,19 @@
     words.forEach(function (w, i) { var s = document.createElement("span"); s.className = "word"; s.style.setProperty("--i", i); s.textContent = w; h.append(s, " "); });
   }
   /* second copy of the moving rows, so they loop without a gap; hidden from screen readers */
-  document.querySelectorAll(".ticker ul, .reel__row").forEach(function (r) { [].slice.call(r.children).forEach(function (c) { var d = c.cloneNode(true); d.classList.add("copy"); d.setAttribute("aria-hidden", "true"); if (d.alt) d.alt = ""; r.appendChild(d); }); });
+  document.querySelectorAll(".ticker ul, .reel__row, .rv__track").forEach(function (r) { [].slice.call(r.children).forEach(function (c) { var d = c.cloneNode(true); d.classList.add("copy"); d.querySelectorAll("[role]").forEach(function (x) { x.removeAttribute("role"); x.removeAttribute("aria-label"); }); d.setAttribute("aria-hidden", "true"); if (d.alt) d.alt = ""; r.appendChild(d); }); });
+  /* four-point sparkles from the salon's logo, on the dark areas only */
+  document.querySelectorAll(".glow").forEach(function (g) {
+    for (var i = 0; i < (innerWidth < 700 ? 8 : 16); i++) {
+      var v = document.createElementNS("http://www.w3.org/2000/svg", "svg"); v.setAttribute("viewBox", "0 0 20 20"); v.setAttribute("aria-hidden", "true"); v.setAttribute("class", "twinkle"); v.innerHTML = '<path d="M10 0c.8 6 4 9.200 10 10-6 .8-9.200 4-10 10-.8-6-4-9.200-10-10 6-.8 9.200-4 10-10z"/>';
+      v.style.cssText = "--s:" + (10 + Math.random() * 20).toFixed(0) + "px;--x:" + (2 + Math.random() * 95).toFixed(1) + "%;--y:" + (4 + Math.random() * 90).toFixed(1) + "%;--d:" + (3 + Math.random() * 3.5).toFixed(1) + "s;--w:-" + (Math.random() * 6).toFixed(1) + "s"; g.appendChild(v);
+    }
+  });
+  /* the rating counts up and the stars fill when they come into view */
+  document.querySelectorAll("[data-score]").forEach(function (box) {
+    var num = box.querySelector(".rv__num"), end = +box.dataset.score; if (off || !("IntersectionObserver" in window)) { box.classList.add("on"); return; }
+    var seenOnce = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; seenOnce.disconnect(); box.classList.add("on"); var t0 = performance.now(); (function step(t) { var k = Math.min(1, Math.max(0, (t - t0) / 1500)); num.textContent = (end * (1 - Math.pow(1 - k, 3))).toFixed(1); if (k < 1) requestAnimationFrame(step); })(t0); }, { threshold: .4 }); seenOnce.observe(box);
+  });
   /* short silent clips play only while on screen and only if motion is wanted */
   var clips = [].slice.call(document.querySelectorAll("video[data-play]")), seen = new Set();
   function clip() { clips.forEach(function (v) { if (!off && seen.has(v)) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }

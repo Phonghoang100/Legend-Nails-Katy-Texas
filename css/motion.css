@@ -30,5 +30,18 @@
   .motion-off .duo > div, .motion-off .slide, .motion-off .lead__photo img, .motion-off .reel__row, .motion-off .ticker ul { animation: none; } .motion-off .copy { display: none; }
 }
 .motion-off .reel, html:not(.js) .reel { overflow-x: auto; }
+/* light, sparkle and moving reviews */
+@media (prefers-reduced-motion: no-preference) {
+  .glow::before { animation: wander 13s ease-in-out infinite alternate; } @keyframes wander { to { transform: translate(-22rem, 12rem) scale(1.15); } }
+  .btn:not(.btn--quiet, .btn--light)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); transform: translateX(-110%); animation: shine 5s ease-in-out infinite; } @keyframes shine { 0%, 55% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
+  .card::before, .rv-card::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 60%; height: 3px; background: linear-gradient(90deg, transparent, #E3C62C, #FFF7CF, #E3C62C, transparent); animation: run 5.5s linear infinite; } .card:nth-child(2)::before, .rv-card:nth-child(2n)::before { animation-delay: -2s; } .card:nth-child(3)::before, .rv-card:nth-child(3n)::before { animation-delay: -3.7s; } @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(170%); } }
+  .lead__photo::before { content: ""; position: absolute; z-index: 1; inset: -10% auto -10% 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,240,180,.34), transparent); animation: sweep 9s ease-in-out infinite; } @keyframes sweep { 0%, 40% { transform: translateX(-130%) skewX(-12deg); } 80%, 100% { transform: translateX(300%) skewX(-12deg); } }
+  html:not(.motion-off).js .rv__track { animation: along 60s linear infinite; } .rv__rail:hover .rv__track, .rv__rail:focus-visible .rv__track { animation-play-state: paused; }
+  .twinkle { animation: twinkle var(--d) ease-in-out infinite; animation-delay: var(--w); } @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(45deg); } }
+  .js .rv__score[data-score]:not(.on) .rv__fill { width: 0; } .rv__fill { transition: width 1.7s var(--ease) .2s; } .motion-off .rv__fill { width: var(--fill) !important; transition: none; }
+  .motion-off .glow::before, .motion-off .rv__track { animation: none; } .motion-off .btn::before, .motion-off .card::before, .motion-off .rv-card::before, .motion-off .lead__photo::before, .motion-off .twinkle { display: none; }
+}
+.motion-off .rv__rail, html:not(.js) .rv__rail { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) { .rv__rail { overflow-x: auto; } .twinkle { display: none; } }
 @media (prefers-reduced-motion: reduce) { .copy { display: none; } .reel { overflow-x: auto; } }
 @media print { .draft, .ticker, .reel { display: none; } }
