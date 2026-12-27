@@ -1,6 +1,18 @@
-/* Open-now line, gallery viewer. */
+/* Header, open-now line, gallery viewer. */
 (function () {
   "use strict";
+  /* header: tightens on scroll, a gold line shows how far down the page you are, a soft pill follows the pointer */
+  var root = document.documentElement, bar = document.querySelector(".top"), menu = document.getElementById("menu"), due = false;
+  function read() { due = false; var max = root.scrollHeight - innerHeight; bar.classList.toggle("scrolled", scrollY > 8); bar.style.setProperty("--read", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0); }
+  function queue() { if (!due) { due = true; requestAnimationFrame(read); } }
+  addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); read();
+  var pill = document.createElement("span"); pill.className = "nav-pill"; pill.setAttribute("aria-hidden", "true"); menu.insertBefore(pill, menu.firstChild);
+  menu.querySelectorAll("a:not(.btn)").forEach(function (a) {
+    function on() { var m = menu.getBoundingClientRect(), r = a.getBoundingClientRect(); pill.style.width = r.width + "px"; pill.style.height = r.height + "px"; pill.style.transform = "translate(" + (r.left - m.left) + "px," + (r.top - m.top) + "px)"; pill.classList.add("on"); }
+    a.addEventListener("pointerenter", on); a.addEventListener("focus", on); a.addEventListener("blur", function () { pill.classList.remove("on"); });
+  });
+  menu.addEventListener("pointerleave", function () { pill.classList.remove("on"); });
+
   var spots = document.querySelectorAll("[data-open]");
   if (spots.length) {
     try {

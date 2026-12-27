@@ -1,12 +1,12 @@
-/* Legend Nails: gold on clean white, warm charcoal for dark areas. */
+/* Legend Nails: champagne gold on clean white, warm charcoal for dark areas. */
 @font-face { font-family: Bodoni; font-style: normal; font-weight: 400 900; font-display: swap; src: url(../assets/fonts/bodoni-normal.woff2) format("woff2"); }
 @font-face { font-family: Bodoni; font-style: italic; font-weight: 400 900; font-display: swap; src: url(../assets/fonts/bodoni-italic.woff2) format("woff2"); }
 @font-face { font-family: Hanken; font-weight: 300 800; font-display: swap; src: url(../assets/fonts/hanken-normal.woff2) format("woff2"); }
 :root {
-  /* gold and charcoal from the salon's logo and first website; --accent-text is a deep gold that stays readable on white */
-  --bg: #FFFEFB; --surface: #FCF6DF; --ink: #4A4640; --heading: #1F1D1B; --muted: #6A645B;
-  --accent: #E3C62C; --accent-text: #735A00; --btn-bg: #E3C62C; --btn-ink: #1F1D1B;
-  --dark: #1F1D1B; --on-dark: #FDFAF0; --on-dark-accent: #F0D65A; --line: #E8DFBF; --dark-line: #4B463B;
+  /* champagne gold and warm charcoal; --accent-text is a deep bronze gold that stays readable on white */
+  --bg: #FFFEFB; --surface: #FAF4EA; --ink: #4A4640; --heading: #1F1D1B; --muted: #6A645B;
+  --accent: #D3B47A; --accent-text: #7A5A28; --btn-bg: #D3B47A; --btn-ink: #1F1D1B;
+  --dark: #1F1D1B; --on-dark: #FDFAF0; --on-dark-accent: #E8D2A6; --line: #E9DECB; --dark-line: #4B463B;
   --font-display: Bodoni, "Bodoni 72", Didot, serif; --font-body: Hanken, "Helvetica Neue", Arial, sans-serif;
   --radius: 14px; --wrap: 75rem; --ease: cubic-bezier(.2, .8, .2, 1);
 }

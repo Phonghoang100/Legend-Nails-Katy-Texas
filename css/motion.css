@@ -34,8 +34,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .glow::before { animation: wander 13s ease-in-out infinite alternate; } @keyframes wander { to { transform: translate(-22rem, 12rem) scale(1.15); } }
   .btn:not(.btn--quiet, .btn--light)::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); transform: translateX(-110%); animation: shine 5s ease-in-out infinite; } @keyframes shine { 0%, 55% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
-  .card::before, .rv-card::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 60%; height: 3px; background: linear-gradient(90deg, transparent, #E3C62C, #FFF7CF, #E3C62C, transparent); animation: run 5.5s linear infinite; } .card:nth-child(2)::before, .rv-card:nth-child(2n)::before { animation-delay: -2s; } .card:nth-child(3)::before, .rv-card:nth-child(3n)::before { animation-delay: -3.7s; } @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(170%); } }
-  .lead__photo::before { content: ""; position: absolute; z-index: 1; inset: -10% auto -10% 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,240,180,.34), transparent); animation: sweep 9s ease-in-out infinite; } @keyframes sweep { 0%, 40% { transform: translateX(-130%) skewX(-12deg); } 80%, 100% { transform: translateX(300%) skewX(-12deg); } }
+  .card::before, .rv-card::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; width: 60%; height: 3px; background: linear-gradient(90deg, transparent, #D3B47A, #FFFAEF, #D3B47A, transparent); animation: run 5.5s linear infinite; } .card:nth-child(2)::before, .rv-card:nth-child(2n)::before { animation-delay: -2s; } .card:nth-child(3)::before, .rv-card:nth-child(3n)::before { animation-delay: -3.7s; } @keyframes run { from { transform: translateX(-100%); } to { transform: translateX(170%); } }
+  .lead__photo::before { content: ""; position: absolute; z-index: 1; inset: -10% auto -10% 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,243,222,.34), transparent); animation: sweep 9s ease-in-out infinite; } @keyframes sweep { 0%, 40% { transform: translateX(-130%) skewX(-12deg); } 80%, 100% { transform: translateX(300%) skewX(-12deg); } }
   html:not(.motion-off).js .rv__track { padding-right: 1.3rem; animation: along 60s linear infinite; } .rv__rail:hover .rv__track, .rv__rail:focus-visible .rv__track { animation-play-state: paused; }
   .twinkle { animation: twinkle var(--d) ease-in-out infinite; animation-delay: var(--w); } @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(45deg); } }
   .js .rv__score[data-score]:not(.on) .rv__fill { width: 0; } .rv__fill { transition: width 1.7s var(--ease) .2s; } .motion-off .rv__fill { width: var(--fill) !important; transition: none; }
@@ -45,3 +45,16 @@
 @media (prefers-reduced-motion: reduce) { .rv__rail { overflow-x: auto; } .twinkle { display: none; } }
 @media (prefers-reduced-motion: reduce) { .copy { display: none; } .reel { overflow-x: auto; } }
 @media print { .draft, .ticker, .reel { display: none; } }
+
+/* header and footer movement */
+@media (prefers-reduced-motion: no-preference) {
+  .top, .top__in, .brand, .brand::after, .menu a, .menu a::after, .menu-btn, .menu-btn span, .foot__links a, .foot__links a::before, .foot__card, .foot__tel { transition: all .35s cubic-bezier(.4, 0, .2, 1); }
+  .nav-pill { transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), width .45s cubic-bezier(.34, 1.56, .64, 1), opacity .25s; } .foot::before { animation: foil 7s linear infinite; } @keyframes foil { to { background-position: -200% 0; } }
+  .foot h2::after { animation: draw 5s ease-in-out infinite; } @keyframes draw { 0%, 100% { transform: scaleX(.45); } 50% { transform: scaleX(1.35); } }
+  .motion-off .foot::before, .motion-off .foot h2::after { animation: none; }
+  @media (max-width: 60em) {
+    .js .menu { transition: opacity .4s, transform .4s var(--ease), visibility 0s .4s; } .js .menu.open { transition-delay: 0s; } .js .menu li { opacity: 0; transform: translateY(20px); } .js .menu.open li { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(60ms * var(--n, 1)); }
+    .menu li:nth-child(2) { --n: 2; } .menu li:nth-child(3) { --n: 3; } .menu li:nth-child(4) { --n: 4; } .menu li:nth-child(5) { --n: 5; } .menu li:nth-child(6) { --n: 6; }
+    .motion-off .menu, .motion-off .menu li { transition: none !important; }
+  }
+}

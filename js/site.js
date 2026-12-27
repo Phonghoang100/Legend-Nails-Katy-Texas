@@ -3,7 +3,7 @@
   "use strict";
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); };
   root.classList.add("js");
-  var top = $(".top"), btn = $(".menu-btn"), menu = $("#menu"), foot = $(".foot"), first = $(".hero, .page-head");
+  var top = $(".top"), btn = $(".menu-btn"), menu = $("#menu"), foot = $(".foot"), first = $(".lead");
   function setMenu(open) {
     menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); root.classList.toggle("menu-open", open);
     document.querySelectorAll("main, .foot").forEach(function (el) { el.inert = open; }); /* focus stays in the open menu */
@@ -30,7 +30,8 @@
     requestAnimationFrame(function () {
       var b = el.getBoundingClientRect(), high = top.getBoundingClientRect().bottom, low = innerHeight, spot = $(".motion-btn"), t = spot && spot.getBoundingClientRect();
       document.querySelectorAll(".cc, .quickbar").forEach(function (x) { if (x.offsetHeight) low = Math.min(low, innerHeight - x.offsetHeight); });
-      if (t && t.height && b.left < t.right) low = Math.min(low, t.top);
+      if ($(".quickbar") && matchMedia("(max-width: 60em)").matches) low = Math.min(low, innerHeight - 90); /* the bar may slide in a moment after focus lands */
+      if (t && t.height && b.right > t.left) low = Math.min(low, t.top, low < innerHeight ? low - 60 : low);
       var move = b.bottom > low - 12 ? Math.min(b.bottom - low + 24, b.top - high - 12) : b.top < high + 6 ? b.top - high - 24 : 0;
       if (move) scrollBy({ top: move, behavior: "instant" });
     });
