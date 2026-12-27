@@ -1,17 +1,11 @@
-/* Legend Nails: lacquer color on clean white, gold only for the crown and the main button.
-   Each polish passes 4.5:1 with white text. --deep is the dark ground for that polish. */
+/* Legend Nails: raspberry on clean white, deep wine for dark areas, soft gold for fine detail. */
 @font-face { font-family: Bodoni; font-style: normal; font-weight: 400 900; font-display: swap; src: url(../assets/fonts/bodoni-normal.woff2) format("woff2"); }
 @font-face { font-family: Bodoni; font-style: italic; font-weight: 400 900; font-display: swap; src: url(../assets/fonts/bodoni-italic.woff2) format("woff2"); }
 @font-face { font-family: Hanken; font-weight: 300 800; font-display: swap; src: url(../assets/fonts/hanken-normal.woff2) format("woff2"); }
-:root { --lacquer: #C4104E; --lacquer-hi: #F0447F; --deep: #2D0615; --gold: #F0C860; }
-[data-polish="tangerine"] { --lacquer: #C23C06; --lacquer-hi: #FF7A3C; --deep: #2E0F03; }
-[data-polish="cherry"] { --lacquer: #A80D1C; --lacquer-hi: #E23A47; --deep: #2A0407; }
-[data-polish="violet"] { --lacquer: #6C2BB8; --lacquer-hi: #A266EE; --deep: #1C0A33; }
-[data-polish="cobalt"] { --lacquer: #1D4FC9; --lacquer-hi: #5D8BFF; --deep: #07163D; }
-[data-polish="emerald"] { --lacquer: #08704F; --lacquer-hi: #25B082; --deep: #03251B; }
-:root, [data-polish] {
-  --bg: #fff; --surface: color-mix(in srgb, var(--lacquer) 8%, #fff); --ink: color-mix(in srgb, var(--deep) 86%, #fff); --heading: var(--deep); --muted: color-mix(in srgb, var(--deep) 72%, #fff);
-  --accent: var(--lacquer); --accent-text: var(--lacquer); --btn-bg: var(--lacquer); --btn-ink: #fff;
-  --dark: var(--deep); --on-dark: #fff; --on-dark-accent: var(--gold); --line: color-mix(in srgb, var(--lacquer) 26%, #fff);
+:root {
+  --bg: #FFFEFD; --surface: #FBF1F2; --ink: #54363F; --heading: #2B0B18; --muted: #75545E;
+  --accent: #B9154C; --accent-text: #A81245; --btn-bg: #B9154C; --btn-ink: #fff;
+  --dark: #2B0B18; --on-dark: #FDF6F4; --on-dark-accent: #E6C383; --line: #EBD8DC;
+  --font-display: Bodoni, "Bodoni 72", Didot, serif; --font-body: Hanken, "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px; --wrap: 75rem; --ease: cubic-bezier(.2, .8, .2, 1);
 }
-:root { --font-display: Bodoni, "Bodoni 72", Didot, serif; --font-body: Hanken, "Helvetica Neue", Arial, sans-serif; --radius: 4px; --wrap: 78rem; --ease: cubic-bezier(.2, .8, .2, 1); }

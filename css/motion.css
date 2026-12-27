@@ -17,21 +17,17 @@
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .motion-btn, .drift, .decor { display: none; } }
 
-/* ===================== Legend Nails: lacquer ===================== */
-.wash { position: fixed; inset: -20% -60%; z-index: 300; pointer-events: none; border-radius: 0 40% 50% 0 / 0 50% 50% 0; background: linear-gradient(100deg, transparent 0 70%, rgba(255,255,255,.35) 78%, transparent 86%), var(--next); }
-.gloss { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* ===================== Legend Nails: slow and quiet ===================== */
 @media (prefers-reduced-motion: no-preference) {
-  /* The five sets are painted on, cuticle to tip, then sway. A band of light crosses each one. */
-  .finger { animation: sway 6.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.7s); } @keyframes sway { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-1.5rem) rotate(.9deg); } }
-  .finger img { animation: paint 1.2s var(--ease) both; animation-delay: calc(.15s + var(--i) * .12s); } @keyframes paint { from { transform: translateY(101%); } to { transform: none; } }
-  .gloss::before { content: ""; position: absolute; inset: -10% auto -10% 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); animation: gloss 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .22s + 1s); transform: translateX(-160%) skewX(-14deg); }
-  @keyframes gloss { 0%, 45% { transform: translateX(-160%) skewX(-14deg); } 85%, 100% { transform: translateX(330%) skewX(-14deg); } }
-  .fan .nail { animation: sway 5s ease-in-out infinite alternate; } .fan .nail:nth-child(2) { animation-delay: -2s; } .fan .nail:nth-child(3) { animation-delay: -3.6s; }
-  .shape-row .nail { animation: sway 5.5s ease-in-out infinite alternate; } .shape-row li:nth-child(2n) .nail { animation-delay: -2.5s; }
-  .offer__num { animation: lean 7s ease-in-out infinite alternate; transform-origin: left bottom; } @keyframes lean { from { transform: rotate(-3deg); } to { transform: rotate(2deg) scale(1.03); } }
-  .js .minutes.reveal:not(.in) li::before { transform: scaleX(0); } .motion-off .minutes li::before { transform: none !important; transition: none; }
-  .brand svg { transition: transform .4s var(--ease); } .brand:hover svg { transform: rotate(-10deg) translateY(-3px); }
-  .motion-off .finger, .motion-off .finger img, .motion-off .nail, .motion-off .offer__num { animation: none; } .motion-off .gloss { display: none; }
+  /* three real sets dissolve into each other while each drifts closer */
+  .slide:nth-child(2) { animation: second 21s linear infinite; } .slide:nth-child(3) { animation: third 21s linear infinite; }
+  @keyframes second { 0%, 26% { opacity: 0; } 33%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } } @keyframes third { 0%, 59% { opacity: 0; } 66%, 93% { opacity: 1; } 100% { opacity: 0; } }
+  .lead__photo img { animation: breathe 14s ease-in-out infinite alternate; }
+  html:not(.motion-off).js .ticker ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding-inline: 0; gap: 0; animation: along 46s linear infinite; } html:not(.motion-off).js .ticker li { padding-right: 3.4rem; white-space: nowrap; }
+  html:not(.motion-off) .reel__row { animation: along 70s linear infinite; } .reel:hover .reel__row { animation-play-state: paused; } @keyframes along { to { transform: translateX(-50%); } }
+  .card:hover .card__pic img { transform: scale(1.05); }
+  .motion-off .slide, .motion-off .lead__photo img, .motion-off .reel__row, .motion-off .ticker ul { animation: none; } .motion-off .copy { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .gloss, .wash { display: none; } }
-@media print { .draft, .fan, .hand, .picker, .gloss { display: none; } }
+.motion-off .reel, html:not(.js) .reel { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) { .copy { display: none; } .reel { overflow-x: auto; } }
+@media print { .draft, .ticker, .reel { display: none; } }

@@ -1,5 +1,5 @@
 /* Ambient motion with a button that hides it. Nothing here runs under "reduce motion".
-   Legend Nails: words rise, light crosses the nails, clips play while visible. The rest is in motion.css. */
+   Legend Nails: words rise, two rows drift, clips play while visible. The rest is in motion.css. */
 (function () {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -10,8 +10,8 @@
     var words = h.textContent.trim().split(/\s+/); h.textContent = "";
     words.forEach(function (w, i) { var s = document.createElement("span"); s.className = "word"; s.style.setProperty("--i", i); s.textContent = w; h.append(s, " "); });
   }
-  /* light across each lacquered nail */
-  document.querySelectorAll(".finger, .fan .nail, .shape-row .nail").forEach(function (n, i) { var g = document.createElement("span"), img = n.querySelector("img"); g.className = "gloss" + (img ? " " + img.className : ""); g.setAttribute("aria-hidden", "true"); if (!img) { n.style.position = "relative"; n.style.setProperty("--i", i); } n.appendChild(g); });
+  /* second copy of the moving rows, so they loop without a gap; hidden from screen readers */
+  document.querySelectorAll(".ticker ul, .reel__row").forEach(function (r) { [].slice.call(r.children).forEach(function (c) { var d = c.cloneNode(true); d.classList.add("copy"); d.setAttribute("aria-hidden", "true"); if (d.alt) d.alt = ""; r.appendChild(d); }); });
   /* short silent clips play only while on screen and only if motion is wanted */
   var clips = [].slice.call(document.querySelectorAll("video[data-play]")), seen = new Set();
   function clip() { clips.forEach(function (v) { if (!off && seen.has(v)) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }
