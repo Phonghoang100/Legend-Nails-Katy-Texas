@@ -1,0 +1,37 @@
+/* Motion. Text stays still; decoration moves around it. Transform and opacity only.
+   html.motion-off (the visitor's button) removes decoration completely instead of freezing it.
+   Give each brand its own idea here: do not reuse another client's. */
+.drift { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; pointer-events: none; }
+.motion-btn { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 95; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--on-dark-accent); border-radius: 50%; background: var(--dark); color: var(--on-dark); cursor: pointer; }
+.motion-btn svg { width: 1rem; fill: currentColor; } .motion-btn .play, .motion-off .motion-btn .pause { display: none; } .motion-off .motion-btn .play { display: block; }
+.motion-btn:focus-visible { outline-color: var(--accent-text); }
+.cc-open .motion-btn { bottom: calc(var(--cc-h, 0px) + 1rem); } .menu-open .motion-btn { display: none; }
+@media (max-width: 60em) { html:not(.cc-open):has(.quickbar.on) .motion-btn { bottom: 5.5rem; } }
+.motion-off .drift, .motion-off .decor { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(16px); } .reveal { transition: opacity .65s var(--ease), transform .65s var(--ease); }
+  .motion-off .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+  .word { display: inline-block; animation: rise .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); } @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .hero__photo img, .breathe img { animation: breathe 13s ease-in-out infinite alternate; } @keyframes breathe { to { transform: scale(1.1); } }
+  .motion-off .word, .motion-off .hero__photo img, .motion-off .breathe img { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .motion-btn, .drift, .decor { display: none; } }
+
+/* ===================== Legend Nails: lacquer ===================== */
+.wash { position: fixed; inset: -20% -60%; z-index: 300; pointer-events: none; border-radius: 0 40% 50% 0 / 0 50% 50% 0; background: linear-gradient(100deg, transparent 0 70%, rgba(255,255,255,.35) 78%, transparent 86%), var(--next); }
+.gloss { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The five sets are painted on, cuticle to tip, then sway. A band of light crosses each one. */
+  .finger { animation: sway 6.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.7s); } @keyframes sway { from { transform: translateY(0) rotate(-.6deg); } to { transform: translateY(-1.5rem) rotate(.9deg); } }
+  .finger img { animation: paint 1.2s var(--ease) both; animation-delay: calc(.15s + var(--i) * .12s); } @keyframes paint { from { transform: translateY(101%); } to { transform: none; } }
+  .gloss::before { content: ""; position: absolute; inset: -10% auto -10% 0; width: 45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); animation: gloss 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .22s + 1s); transform: translateX(-160%) skewX(-14deg); }
+  @keyframes gloss { 0%, 45% { transform: translateX(-160%) skewX(-14deg); } 85%, 100% { transform: translateX(330%) skewX(-14deg); } }
+  .fan .nail { animation: sway 5s ease-in-out infinite alternate; } .fan .nail:nth-child(2) { animation-delay: -2s; } .fan .nail:nth-child(3) { animation-delay: -3.6s; }
+  .shape-row .nail { animation: sway 5.5s ease-in-out infinite alternate; } .shape-row li:nth-child(2n) .nail { animation-delay: -2.5s; }
+  .offer__num { animation: lean 7s ease-in-out infinite alternate; transform-origin: left bottom; } @keyframes lean { from { transform: rotate(-3deg); } to { transform: rotate(2deg) scale(1.03); } }
+  .js .minutes.reveal:not(.in) li::before { transform: scaleX(0); } .motion-off .minutes li::before { transform: none !important; transition: none; }
+  .brand svg { transition: transform .4s var(--ease); } .brand:hover svg { transform: rotate(-10deg) translateY(-3px); }
+  .motion-off .finger, .motion-off .finger img, .motion-off .nail, .motion-off .offer__num { animation: none; } .motion-off .gloss { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gloss, .wash { display: none; } }
+@media print { .draft, .fan, .hand, .picker, .gloss { display: none; } }
