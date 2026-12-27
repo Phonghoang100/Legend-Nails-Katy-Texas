@@ -25,8 +25,9 @@
   .lead__photo img { animation: breathe 14s ease-in-out infinite alternate; }
   html:not(.motion-off).js .ticker ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding-inline: 0; gap: 0; animation: along 46s linear infinite; } html:not(.motion-off).js .ticker li { padding-right: 3.4rem; white-space: nowrap; }
   html:not(.motion-off) .reel__row { animation: along 70s linear infinite; } .reel:hover .reel__row { animation-play-state: paused; } @keyframes along { to { transform: translateX(-50%); } }
+  .duo > div { animation: float 6s ease-in-out infinite alternate; } .duo .stiletto { animation-delay: -3s; } @keyframes float { from { transform: translateY(.5rem); } to { transform: translateY(-.7rem); } }
   .card:hover .card__pic img { transform: scale(1.05); }
-  .motion-off .slide, .motion-off .lead__photo img, .motion-off .reel__row, .motion-off .ticker ul { animation: none; } .motion-off .copy { display: none; }
+  .motion-off .duo > div, .motion-off .slide, .motion-off .lead__photo img, .motion-off .reel__row, .motion-off .ticker ul { animation: none; } .motion-off .copy { display: none; }
 }
 .motion-off .reel, html:not(.js) .reel { overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) { .copy { display: none; } .reel { overflow-x: auto; } }
