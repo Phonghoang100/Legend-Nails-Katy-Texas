@@ -110,7 +110,7 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.012em; } h1 { font-size: clamp(
 .shapes h2 + p { margin-top: 1rem; max-width: 40rem; }
 .sets { list-style: none; padding: 0; margin-top: 2rem; border-top: 1px solid var(--line); } .sets li { display: grid; gap: .5rem 2.5rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); } .sets h3 { font-size: 1.55rem; } .sets b { font-weight: 600; } .sets__price { font-weight: 600; color: var(--accent-text); } @media (min-width: 60.01em) { .sets li { grid-template-columns: .8fr 1.6fr 1.6fr .9fr; align-items: baseline; } .sets__price { text-align: right; } }
 .split figure img { border-radius: var(--radius); } figcaption { margin-top: .6rem; color: var(--muted); font-size: .95rem; } .steps { padding-left: 1.2rem; margin-top: 1rem; } .steps li + li { margin-top: .9rem; } .steps li::marker { color: var(--accent-text); }
-.ways { display: grid; gap: 1.5rem; } .ways .panel { border: 1px solid var(--line); box-shadow: none; } @media (min-width: 60.01em) { .ways { grid-template-columns: 1.2fr 1fr 1fr; } }
+.ways { display: grid; gap: 1.5rem; } .ways .panel { border: 1px solid var(--line); box-shadow: none; } @media (min-width: 60.01em) { .ways { grid-template-columns: 1fr 1fr; } }
 .legal h2 { font-size: 1.45rem; } .faq summary { font-weight: 500; font-size: 1.2rem; } .foot__logo { width: 150px; } .foot { padding-bottom: 6.5rem; } .quickbar .btn { min-height: 2.9rem; padding-inline: 1rem; } .quickbar .btn:last-child { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
 @media (min-width: 60.01em) { .lead--page:not(:has(.lead__photo)) .lead__copy { min-height: 0; padding-block: 3.5rem; } }
 /* the photo itself fades out at the joining edge, so no hairline can show at any zoom */
