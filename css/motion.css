@@ -53,7 +53,7 @@
   .foot h2::after { animation: draw 5s ease-in-out infinite; } @keyframes draw { 0%, 100% { transform: scaleX(.45); } 50% { transform: scaleX(1.35); } }
   .motion-off .foot::before, .motion-off .foot h2::after { animation: none; }
   @media (max-width: 60em) {
-    .js .menu { transition: opacity .4s, transform .4s var(--ease), visibility 0s .4s; } .js .menu.open { transition-delay: 0s; } .js .menu li { opacity: 0; transform: translateY(20px); } .js .menu.open li { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(60ms * var(--n, 1)); }
+    .menu-used .menu { transition: opacity .4s, transform .4s var(--ease), visibility 0s .4s; } .menu-used .menu.open { transition-delay: 0s; } .js .menu li { opacity: 0; transform: translateY(20px); } .js .menu.open li { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(60ms * var(--n, 1)); }
     .menu li:nth-child(2) { --n: 2; } .menu li:nth-child(3) { --n: 3; } .menu li:nth-child(4) { --n: 4; } .menu li:nth-child(5) { --n: 5; } .menu li:nth-child(6) { --n: 6; }
     .motion-off .menu, .motion-off .menu li { transition: none !important; }
   }

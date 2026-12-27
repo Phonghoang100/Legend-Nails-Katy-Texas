@@ -5,6 +5,7 @@
   root.classList.add("js");
   var top = $(".top"), btn = $(".menu-btn"), menu = $("#menu"), foot = $(".foot"), first = $(".lead");
   function setMenu(open) {
+    if (open) root.classList.add("menu-used"); /* the fade starts with the first tap, so the closed menu is never reachable while the page loads */
     menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); root.classList.toggle("menu-open", open);
     document.querySelectorAll("main, .foot").forEach(function (el) { el.inert = open; }); /* focus stays in the open menu */
   }
