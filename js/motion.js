@@ -10,8 +10,8 @@
     var words = h.textContent.trim().split(/\s+/); h.textContent = "";
     words.forEach(function (w, i) { var s = document.createElement("span"); s.className = "word"; s.style.setProperty("--i", i); s.textContent = w; h.append(s, " "); });
   }
-  /* second copy of the moving rows, so they loop without a gap; hidden from screen readers */
-  document.querySelectorAll(".ticker ul, .reel__row, .rv__track").forEach(function (r) { [].slice.call(r.children).forEach(function (c) { var d = c.cloneNode(true); d.classList.add("copy"); d.querySelectorAll("[role]").forEach(function (x) { x.removeAttribute("role"); x.removeAttribute("aria-label"); }); d.setAttribute("aria-hidden", "true"); if (d.alt) d.alt = ""; r.appendChild(d); }); });
+  /* enough copies of the moving rows to fill the screen twice, so they loop without a gap; hidden from screen readers */
+  document.querySelectorAll(".ticker ul, .reel__row, .rv__track").forEach(function (r) { var set = [].slice.call(r.children), half = Math.max(1, Math.ceil(Math.max(innerWidth, screen.width) / Math.max(1, r.scrollWidth))), n = 2 * half - 1; while (n--) set.forEach(function (c) { var d = c.cloneNode(true); d.classList.add("copy"); d.querySelectorAll("[role]").forEach(function (x) { x.removeAttribute("role"); x.removeAttribute("aria-label"); }); d.setAttribute("aria-hidden", "true"); if (d.alt) d.alt = ""; r.appendChild(d); }); });
   /* four-point sparkles from the salon's logo, on the dark areas only */
   document.querySelectorAll(".glow").forEach(function (g) {
     for (var i = 0; i < (innerWidth < 700 ? 8 : 16); i++) {
